@@ -1,4 +1,4 @@
-using ECommerceApp.Data;
+using ECommerceApp.DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 

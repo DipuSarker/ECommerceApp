@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="../ECommerceApp.BusinessLayer/ECommerceApp.BusinessLayer.csproj" Id="fbd1ab2e-3ca2-463f-88c3-185c38bca069" />
+  <Project Path="../ECommerceApp.DataAccessLayer/ECommerceApp.DataAccessLayer.csproj" Id="1255d553-2584-4c1a-8b00-efa97c499f13" />
+  <Project Path="../ECommerceApp.Domain/ECommerceApp.Domain.csproj" Id="1579bb54-dfcb-4e5e-b1d1-36a40ba74b5c" />
+  <Project Path="../ECommerceApp.PresentationLayer/ECommerceApp.PresentationLayer.csproj" Id="f82a3316-f2f8-41c3-b30e-e103e7c7a4d9" />
   <Project Path="ECommerceApp.csproj" />
 </Solution>
