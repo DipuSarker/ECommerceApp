@@ -22,7 +22,7 @@
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
 
-                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                @if (Model != null && !string.IsNullOrEmpty(Model.ErrorMessage))
                 {
                     <div class="alert alert-danger">
                         @Model.ErrorMessage
