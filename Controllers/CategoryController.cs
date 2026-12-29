@@ -40,8 +40,18 @@ namespace ECommerceApp.Controllers
                 return View(category);
             }
 
-            await _categoryViewModelProvider.AddAsync(category);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await _categoryViewModelProvider.AddAsync(category);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(CategoryCreateViewModel.Name), ex.Message);
+                return View(category);
+            }
+
+
 
         }
 
