@@ -1,16 +1,21 @@
 using ECommerceApp.DataAccessLayer.Data;
 using ECommerceApp.PresentationLayer.Modules.Categories;
 using ECommerceApp.PresentationLayer.Modules.Categories.Interfaces;
+using ECommerceApp.BusinessLayer.Modules.Categories;
+using ECommerceApp.BusinessLayer.Modules.Categories.Interface;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services to the container.               
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<EcommerceDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Register repository and service dependencies
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICategoryViewModelProvider, CategoryViewModelProvider>();
 
 

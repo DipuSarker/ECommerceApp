@@ -17,9 +17,10 @@ namespace ECommerceApp.Controllers
             _categoryViewModelProvider = categoryViewModelProvider;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var categories = await _categoryViewModelProvider.GetAllAsync();
+            return View(categories);
         }
 
 
@@ -36,19 +37,12 @@ namespace ECommerceApp.Controllers
 
             if (!ModelState.IsValid)
             {
-                return View();
+                return View(category);
             }
 
+            await _categoryViewModelProvider.AddAsync(category);
+            return RedirectToAction(nameof(Index));
 
-
-            var result = await _categoryViewModelProvider.CreateCateAsync(category);
-            if (!result.Success)
-            {
-                //ViewBag.ErrorMsg = result.ErrorMessage;
-                category.ErrorMessage = result.ErrorMessage;
-            }
-
-            return View();
         }
 
 
