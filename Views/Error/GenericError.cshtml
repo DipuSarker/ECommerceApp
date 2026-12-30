@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Error";
+}
+
+<style>
+    .genericerror-wrapper {
+        min-height: 70vh;
+    }
+
+    .genericerror-card {
+        max-width: 520px;
+        border-top: 4px solid var(--bs-secondary, #6c757d);
+    }
+
+    .genericerror-icon {
+        width: 88px;
+        height: 88px;
+        font-size: 36px;
+        background: rgba(108, 117, 125, .12);
+    }
+</style>
+
+<div class="container genericerror-wrapper d-flex align-items-center justify-content-center">
+    <div class="card genericerror-card shadow border-start-0 border-end-0 border-bottom-0 w-100">
+        <div class="card-body text-center p-4 p-md-5">
+            <div class="genericerror-icon rounded-circle d-inline-flex align-items-center justify-content-center text-secondary mb-3">
+                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            </div>
+
+            <p class="text-secondary fw-bold mb-1">ERROR @Context.Response.StatusCode</p>
+            <h1 class="h3 mb-3">Something Went Wrong</h1>
+            <p class="text-muted">
+                An unexpected error occurred while processing your request.
+                Please try again. If the problem continues, share the Reference ID with support.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                    <i class="fas fa-home" aria-hidden="true"></i> Dashboard
+                </a>
+                <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Go Back
+                </button>
+            </div>
+
+            <hr />
+        </div>
+    </div>
+</div>

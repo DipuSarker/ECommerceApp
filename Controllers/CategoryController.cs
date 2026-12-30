@@ -1,4 +1,5 @@
-﻿using ECommerceApp.DataAccessLayer.Data;
+﻿using ECommerceApp.BusinessLayer.Exceptions;
+using ECommerceApp.DataAccessLayer.Data;
 using ECommerceApp.PresentationLayer.Modules.Categories.Interfaces;
 
 //using ECommerceApp.DataAccessLayer.Domain.Entities;
@@ -42,17 +43,36 @@ namespace ECommerceApp.Controllers
 
             try
             {
+                //throw new Exception();
                 await _categoryViewModelProvider.AddAsync(category);
                 return RedirectToAction(nameof(Index));
             }
-            catch (InvalidOperationException ex)
+            catch (InvalidUserInputException ex)
             {
                 ModelState.AddModelError(nameof(CategoryCreateViewModel.Name), ex.Message);
                 return View(category);
             }
 
+            //catch (Exception ex)
+            //{
+            //    return RedirectToAction(nameof(Index));
+            //}
+
+        }
 
 
+        public async Task<IActionResult> Edit(int id)
+        {
+            var editData = await _categoryViewModelProvider.GetByIDAsync(id);
+
+            if (editData == null)
+            {
+                //return View("Error");
+                //return NotFound();
+                return Unauthorized();
+            }
+
+            return View(editData);
         }
 
 
